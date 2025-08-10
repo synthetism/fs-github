@@ -1,0 +1,17 @@
+{
+  "name": "token-name",
+  "token": "Generate at: https://github.com/settings/tokens/new",
+  "owner": "organization-or-username",
+  "repo": "repo-name",
+  "branch": "main",
+  "authorName": "commit-author",
+  "authorEmail": "commit-email@example.com",
+  "_instructions": {
+    "token": "Generate at: https://github.com/settings/tokens/new",
+    "permissions_needed": [
+      "repo (full control of private repositories)",
+      "Contents (read and write)"
+    ],
+    "note": "Current SSH keys are for Git operations, REST API needs token"
+  }
+}

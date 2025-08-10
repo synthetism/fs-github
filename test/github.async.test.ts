@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { setupServer } from 'msw/node';
 import { http, HttpResponse } from 'msw';
-import { GitHubFileSystem } from '../github';
+import { GitHubFileSystem } from '../src/github';
 
 // Mock GitHub API server
 const server = setupServer();

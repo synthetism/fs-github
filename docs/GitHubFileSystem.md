@@ -37,7 +37,7 @@ await s3.putObject({
 
 ```typescript
 // ✅ Simple, powerful file storage with built-in version control
-import { GitHubFileSystem } from '@synet/fs';
+import { GitHubFileSystem } from '@synet/fs-github';
 
 const fs = new GitHubFileSystem({
   token: process.env.GITHUB_TOKEN,
@@ -85,7 +85,7 @@ Use different branches for different environments (dev, staging, production).
 ### Basic Usage
 
 ```typescript
-import { GitHubFileSystem } from '@synet/fs';
+import { GitHubFileSystem } from '@synet/fs-github';
 
 // Initialize with repository
 const fs = new GitHubFileSystem({
@@ -177,7 +177,7 @@ try {
 ### Synchronous API
 
 ```typescript
-import { GitHubFileSystem } from '@synet/fs';
+import { GitHubFileSystem } from '@synet/fs-github';
 
 const fs = new GitHubFileSystem({
   token: process.env.GITHUB_TOKEN,
@@ -278,7 +278,7 @@ async getRepositoryStats(): Promise<{
 
 ```typescript
 // Create instances
-import { createGitHubFileSystem } from '@synet/fs';
+import { createGitHubFileSystem } from '@synet/fs-github';
 
 const fs = createGitHubFileSystem({
   token: 'your-token',
@@ -289,34 +289,34 @@ const fs = createGitHubFileSystem({
 
 ## Benefits
 
-### 🆓 **Cost-Effective**
+### **Cost-Effective**
 
 - Free for public repositories
 - Extremely affordable for private repositories
 - No data transfer or API call costs
 - Built-in global CDN via GitHub
 
-### 🔄 **Version Control**
+### **Version Control**
 
 - Every change is automatically committed
 - Full Git history for all files
 - Easy rollback and diff capabilities
 - Branch-based environment management
 
-### 👥 **Collaboration**
+### **Collaboration**
 
 - Use GitHub's powerful collaboration tools
 - Pull requests for file changes
 - Issue tracking for file-related discussions
 - Team permissions and access control
 
-### 🚀 **Performance**
+### **Performance**
 
 - Intelligent caching for frequently accessed files
 - GitHub's global CDN for fast access
 - Minimal API calls through smart caching
 
-### 🔒 **Security**
+### **Security**
 
 - GitHub's enterprise-grade security
 - Fine-grained access control

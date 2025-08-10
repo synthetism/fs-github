@@ -1,5 +1,28 @@
 import { GitHubFileSystem } from '../src/github';
 import { GitHubFileSystem as AsyncGitHubFileSystem } from '../src/github';
+import path from 'node:path';
+import fs from 'node:fs';
+
+const __dirname = path.dirname(new URL(import.meta.url).pathname);
+
+/**
+ * Load real GitHub configuration from private config
+ */
+function loadGitHubConfig() {
+  const configPath = path.join(__dirname, '../private/github.json');
+  
+  if (!fs.existsSync(configPath)) {
+    throw new Error(`GitHub config not found at ${configPath}. Please create the config file.`);
+  }
+  
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  
+  if (!config.token) {
+    throw new Error('GitHub token is required in the config file.');
+  }
+  
+  return config;
+}
 
 /**
  * Demonstration of GitHubFileSystem capabilities
@@ -10,24 +33,19 @@ import { GitHubFileSystem as AsyncGitHubFileSystem } from '../src/github';
 export async function demonstrateGitHubFileSystem() {
   console.log('📁 GitHubFileSystem Demonstration\n');
 
-  // Note: In a real application, use environment variables
-  const mockOptions = {
-    token: 'ghp_mock_token_for_demo',
-    owner: 'mycompany',
-    repo: 'app-config',
-    branch: 'main',
-    authorName: 'Config Manager',
-    authorEmail: 'config@mycompany.com'
-  };
+  try {
+    // Load real configuration
+    const githubConfig = loadGitHubConfig();
+    console.log(`🔑 Loaded GitHub config for ${githubConfig.owner}/${githubConfig.repo}`);
 
-  console.log('🚀 Creating GitHub filesystem instances...');
-  const syncFs = new GitHubFileSystem(mockOptions);
-  const asyncFs = new AsyncGitHubFileSystem(mockOptions);
+    console.log('🚀 Creating GitHub filesystem instances...');
+    const syncFs = new GitHubFileSystem(githubConfig);
+    const asyncFs = new AsyncGitHubFileSystem(githubConfig);
 
-  const repoInfo = syncFs.getRepositoryInfo();
-  console.log(`✅ Connected to repository: ${repoInfo.owner}/${repoInfo.repo} (branch: ${repoInfo.branch})\n`);
+    const repoInfo = syncFs.getRepositoryInfo();
+    console.log(`✅ Connected to repository: ${repoInfo.owner}/${repoInfo.repo} (branch: ${repoInfo.branch})\n`);
 
-  console.log('1️⃣ Configuration Management Demo...');
+    console.log('1️⃣ Configuration Management Demo...');
   
   // Application configuration
   const appConfig = {
@@ -399,13 +417,20 @@ Last updated: ${new Date().toISOString()}
   console.log('\n💡 Key benefits demonstrated:');
   console.log('   • 🔄 Automatic version control for all file changes');
   console.log('   • 🌍 Global CDN distribution via GitHub');
-  console.log('   • 👥 Built-in collaboration via GitHub interface');
-  console.log('   • 💰 Cost-effective storage (free for public repos)');
-  console.log('   • 🔒 Enterprise-grade security via GitHub');
-  console.log('   • ⚡ Intelligent caching for performance');
-  console.log('   • 🌿 Branch-based environment management');
-  console.log('   • 📊 Full audit trail through Git history');
-  console.log('   • 🛠️ Drop-in replacement for traditional file systems');
+    console.log('   • 👥 Built-in collaboration via GitHub interface');
+    console.log('   • 💰 Cost-effective storage (free for public repos)');
+    console.log('   • 🔒 Enterprise-grade security via GitHub');
+    console.log('   • ⚡ Intelligent caching for performance');
+    console.log('   • 🌿 Branch-based environment management');
+    console.log('   • 📊 Full audit trail through Git history');
+    console.log('   • 🛠️ Drop-in replacement for traditional file systems');
+  } catch (error) {
+    console.error('❌ Demo failed:', error);
+    console.error('\nTroubleshooting:');
+    console.error('1. Check that private/github.json exists with valid token');
+    console.error('2. Verify the repository exists and is accessible');
+    console.error('3. Ensure the token has proper repository permissions');
+  }
 }
 
 function getDefaultConfig() {
